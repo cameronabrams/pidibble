@@ -22,6 +22,28 @@ Created 2026-10-04, at release 1.12.2.
   generating the format map rather than hand-maintaining it. Source:
   `docs/mmcif_coverage.md` item 11, already filed there as "later".
 
+### Release
+
+- **Nothing checks that the published docs match the release.** The docs leg
+  is the one release channel with no assertion behind it: PyPI and the GitHub
+  Release either happen or turn the job red, while the docs are built by Read
+  the Docs' own webhook, outside CI, where a failure is silent. RTD picks what
+  `stable` serves by sorting tags, so a single malformed tag pins `stable` to
+  an old release permanently and nothing reports it.
+
+  Not hypothetical, and not a worry borrowed from elsewhere: ycleptic served
+  1.3 docs against a released 2.5.0 for five months (fixed 2026-12-29), and
+  sandlerchemeq is in that state now. pidibble is correct today — `stable`
+  serves 1.12.2 — but only because its tags happen to sort cleanly.
+
+  What would close it: a post-release check that `pidibble.readthedocs.io/en/
+  stable/` serves the version just released. Shape not decided — a step in
+  `release.sh` after the push, a separate workflow, or a manual line in the
+  release checklist. Scope note: the useful version of this is fleet-wide, and
+  that item belongs in `~/.config/fleet/ROADMAP.md`, not here; this entry is
+  pidibble's own copy of the gap. Source: cross-repo sweep 2026-12-29,
+  `~/.local/state/fleet/drops/rtd-uniformity-sweep-20261229.md`.
+
 ### Writer
 
 - **`REMARK` and `COMPND`/`SOURCE` cannot be written from an mmCIF parse** —
