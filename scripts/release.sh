@@ -18,8 +18,10 @@
 #   5. Pushes the commit and the tag to origin
 #
 # The pushed tag triggers release.yaml, which runs tests, builds the package,
-# publishes to PyPI, creates a GitHub Release with the CHANGELOG notes, and
-# triggers a ReadTheDocs build.
+# publishes to PyPI, and creates a GitHub Release with the CHANGELOG notes.
+#
+# The docs build is NOT driven from there: Read the Docs has its own GitHub
+# webhook on this repo, and the tag push triggers `stable` directly.
 
 set -euo pipefail
 

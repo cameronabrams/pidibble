@@ -114,6 +114,17 @@ the CHANGELOG, bumps `pyproject.toml`, commits, tags `v<version>`, and pushes.
 hand-roll any of those steps. Write changes under `## [Unreleased]` as you go,
 Keep a Changelog style.
 
+The three legs do not share a mechanism, which matters when one of them looks
+broken. PyPI and the GitHub Release come from `release.yaml`. **The docs do
+not**: Read the Docs builds from its own GitHub webhook on this repo (events
+`create`+`push`), so the tag push reaches RTD directly and `release.yaml` has
+nothing to do with it. The reusable workflow does offer an `rtd_slug` input
+that POSTs to the RTD API, but this repo deliberately leaves it unset — it
+needs an `RTD_SECRET` that does not exist here, and its `curl` has no
+`--fail`, so a 401 would report success and a dead docs trigger would be
+invisible. Verify a release's docs leg by reading the version in the page
+title at `pidibble.readthedocs.io/en/stable/`, never by the job being green.
+
 ## Known rough edges
 
 - **The floor is Python 3.10** (`requires-python`), and it is load-bearing:

@@ -10,7 +10,13 @@ jobs:
   release:
     uses: cameronabrams/workflows/.github/workflows/python-release.yml@main
     with:
-      rtd_slug: pidibble
+      # rtd_slug deliberately unset, so the reusable workflow skips its
+      # "Trigger ReadTheDocs build" step. Read the Docs builds this project
+      # from its own GitHub webhook (events create+push), which fires on the
+      # push itself and needs no token: at v1.12.2, RTD had `latest` built
+      # three seconds before this workflow run even started. The step also
+      # needs an RTD_SECRET that does not exist here, and its curl has no
+      # --fail, so a 401 would still report success. Audited 2026-12-29.
       run_tests: true
     secrets: inherit
 

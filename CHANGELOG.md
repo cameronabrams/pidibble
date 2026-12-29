@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- The release workflow no longer asks the reusable workflow to trigger a Read
+  the Docs build. That step required an `RTD_SECRET` this project does not
+  have, and because its `curl` lacked `--fail` it reported success on the
+  resulting 401 — a docs trigger that had never worked and could not be seen
+  to have failed. Read the Docs builds this repo from its own GitHub webhook,
+  which is what has been building the docs all along.
+
 ## [1.12.2] - 2026-10-03
 
 ### Changed
