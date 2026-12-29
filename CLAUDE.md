@@ -122,8 +122,17 @@ nothing to do with it. The reusable workflow does offer an `rtd_slug` input
 that POSTs to the RTD API, but this repo deliberately leaves it unset — it
 needs an `RTD_SECRET` that does not exist here, and its `curl` has no
 `--fail`, so a 401 would report success and a dead docs trigger would be
-invisible. Verify a release's docs leg by reading the version in the page
-title at `pidibble.readthedocs.io/en/stable/`, never by the job being green.
+invisible.
+
+`release.sh` now checks that leg itself: after pushing the tag it polls
+`pidibble.readthedocs.io/en/stable/` until the title shows the new version,
+and **exits 3** if it does not, distinguishing a wrong `stable` pin (the
+malformed-tag failure) from a slow or failed build. Exit 3 means *the release
+published and the docs did not follow* — the tag is out, PyPI and the GitHub
+Release are unaffected, and re-running the script cannot help because the tag
+already exists. `--skip-docs-check` opts out, `DOCS_TIMEOUT`/`DOCS_INTERVAL`
+tune the wait. Never take a green job as evidence about the docs; the page
+title is the only end-to-end truth.
 
 ## Known rough edges
 

@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- `scripts/release.sh` now asserts the docs leg of a release. After pushing
+  the tag it polls `pidibble.readthedocs.io/en/stable/` until the page title
+  shows the version just released, and exits 3 with a diagnosis if it does
+  not. The docs were the one release channel with nothing behind them: PyPI
+  and the GitHub Release turn the workflow red when they fail, but Read the
+  Docs builds from its own webhook, outside CI, and picks what `stable`
+  serves by sorting tags — so one malformed tag pins `stable` to an old
+  release silently. A sibling project served docs two major versions behind
+  for five months before anyone noticed. The check distinguishes a wrong
+  `stable` pin from a slow or failed build, and says plainly that the release
+  itself already published. `--skip-docs-check` opts out; `DOCS_TIMEOUT` and
+  `DOCS_INTERVAL` tune the wait.
+
 ### Changed
 - The release workflow no longer asks the reusable workflow to trigger a Read
   the Docs build. That step required an `RTD_SECRET` this project does not
